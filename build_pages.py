@@ -12,6 +12,8 @@ root_files = (
 )
 ElementTree.parse(root / "sitemap.xml")
 paths = [root / name for name in root_files]
+for locale in ("", "ka", "en"):
+    paths.append(root / locale / "import-georgia" / "index.html")
 paths += sorted((root / "news").glob("*.html"))
 paths += sorted((root / "instagram").glob("*.jpg"))
 assert (root / "news" / "index.html") in paths, "News index is required"
