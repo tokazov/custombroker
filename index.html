@@ -320,7 +320,7 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
  gtag('js', new Date());
  gtag('config', 'G-LXCRK5CQ6C');
 </script>
-</head>
+<style>.cb-options a{color:#0d1f3c;padding:10px 0;text-decoration:underline;text-underline-offset:4px}#cb-hs,#contact,#pricing{scroll-margin-top:84px}#cb-status{display:block;margin-top:10px;font-size:14px;overflow-wrap:anywhere}.contact-form .form-note{font-size:14px;line-height:1.45}</style></head>
 <body>
 
 <nav>
@@ -386,6 +386,7 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
   <div class="section-inner">
     <div class="section-tag" data-i18n="sec_services_tag">Услуги</div>
     <div class="section-title" data-i18n="sec_services_title">Полный спектр таможенных услуг</div>
+    <nav class="cb-options" style="color:#0d1f3c;display:flex;flex-wrap:wrap;gap:16px;margin:20px 0;font-weight:700"><a id="cb-import" href="/import-georgia/" data-i18n="cb_import">Импорт в Грузию</a><a href="#contact" data-i18n="cb_export" data-cb-task="export">Экспорт из Грузии</a><a href="#cb-hs" data-i18n="cb_class">Классификация товара</a></nav>
     <div class="section-desc" data-i18n="sec_services_desc">От расчёта пошлин до получения груза — берём на себя все этапы оформления.</div>
     <div class="services-grid">
 
@@ -408,7 +409,7 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
         <div class="sc-icon"><i class="fa-solid fa-barcode" style="font-size:22px;color:var(--gold)"></i></div>
         <div class="sc-tag" data-i18n="sc2_tag">Точность</div>
         <div class="sc-title" data-i18n="sc2_title">Классификация и HS-коды</div>
-        <div class="sc-desc" data-i18n="sc2_desc">Правильная классификация товара = минимальная ставка пошлины. Найдём оптимальный HS-код для вашего груза.</div>
+        <div class="sc-desc" id="cb-hs" data-i18n="sc2_desc">Проверим описание, материал и назначение товара, чтобы уточнить его HS-код.</div>
         <div class="price-panel">
           <div class="pp-row"><span>В составе оформления</span><b>бесплатно</b></div>
           <div class="pp-row"><span>Предварительно, за код</span><b>50–80 ₾</b></div>
@@ -467,7 +468,7 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
         <div class="price-panel">
           <div class="pp-row"><span>Декларация T1</span><b>от 100 $</b></div>
           <div class="pp-row"><span>Для перевозчиков 10+/мес</span><b>от 80 $/шт</b></div>
-          <div class="pp-row"><span>Срочное оформление</span><b>+50 ₾</b></div>
+          <div class="pp-row"><span data-i18n="cb_urgent">Срочное оформление T1</span><b>+50 ₾</b></div>
           <a href="#contact" class="pp-link">Запросить тариф</a>
         </div>
       </div>
@@ -557,7 +558,7 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
     </div>
 
     <div class="pricing-extras">
-      <div class="pricing-extra"><span class="extra-tag" data-i18n="ex1_tag">+40%</span><b data-i18n="ex1_name">Срочное оформление</b><span data-i18n="ex1_desc">Выпуск в день обращения — при готовых документах.</span></div>
+      <div class="pricing-extra"><span class="extra-tag" data-i18n="ex1_tag">+40%</span><b data-i18n="ex1_name">Срочное оформление декларации</b><span data-i18n="ex1_desc">Выпуск в день обращения — при готовых документах.</span></div>
       <div class="pricing-extra"><span class="extra-tag" data-i18n="ex2_tag">−20–30%</span><b data-i18n="ex2_name">Абонемент импортёра</b><span data-i18n="ex2_desc">От 5 деклараций в месяц. Личный брокер и приоритет в очереди.</span></div>
       <div class="pricing-extra"><span class="extra-tag" data-i18n="ex3_tag">−10%</span><b data-i18n="ex3_name">Брокер + перевозка</b><span data-i18n="ex3_desc">Скидка при заказе доставки через Cargo Rapido.</span></div>
     </div>
@@ -632,23 +633,23 @@ body.chat-active .chat-btn{display:none!important;opacity:0!important;pointer-ev
           <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-clock" style="font-size:18px;color:var(--gold)"></i></div><div><div class="ci-label" data-i18n="ci_hours">Рабочее время</div><div class="ci-val" data-i18n="ci_hours_val">Пн-Пт 9:00–18:00 · AI 24/7</div></div></div>
         </div>
       </div>
-      <div class="contact-form">
+      <div class="contact-form" id="contactForm">
         <div class="form-title" data-i18n="form_title">Запрос на оформление</div>
         <div class="form-row">
-          <div class="form-group"><label data-i18n="form_name">Ваше имя</label><input type="text" id="fname" name="name" data-i18n-ph="ph_name" placeholder="Имя Фамилия"></div>
-          <div class="form-group"><label data-i18n="form_phone">Телефон / WhatsApp</label><input type="tel" name="phone" placeholder="+995..."></div>
+          <div class="form-group"><label for="fname" data-i18n="form_name">Ваше имя</label><input type="text" id="fname" maxlength="90" name="name" data-i18n-ph="ph_name" placeholder="Имя Фамилия"></div>
+          <div class="form-group"><label for="cb-phone" data-i18n="form_phone">Телефон / WhatsApp</label><input type="tel" id="cb-phone" maxlength="40" name="phone" placeholder="+995..."></div>
         </div>
         <div class="form-group">
-          <label data-i18n="form_from">Откуда везёте груз</label>
-          <select>
+          <label for="cb-origin" data-i18n="form_from">Откуда везёте груз</label>
+          <select id="cb-origin" name="origin">
             <option value="" data-i18n="form_choose">— Выберите страну —</option>
             <option>China 🇨🇳</option><option>Turkey 🇹🇷</option><option>Germany 🇩🇪</option>
             <option>Russia 🇷🇺</option><option>Iran 🇮🇷</option><option data-i18n="form_other">Другая страна</option>
           </select>
         </div>
-        <div class="form-group"><label data-i18n="form_goods">Тип товара и примерная стоимость</label><textarea name="message" data-i18n-ph="ph_goods" placeholder="Например: электроника, 20 000 USD, 5 тонн..."></textarea></div>
-        <button class="form-submit" onclick="submitForm(this)" data-i18n="form_submit">Отправить заявку →</button>
-        <div class="form-note" data-i18n="form_note">🔒 Данные конфиденциальны · Ответим за 30 минут</div>
+        <div class="form-group"><label for="cb-message" data-i18n="form_goods">Тип товара и примерная стоимость</label><textarea id="cb-message" maxlength="650" name="message" data-i18n-ph="ph_goods" placeholder="Например: электроника, 20 000 USD, 5 тонн..."></textarea></div>
+        <button class="form-submit" onclick="submitForm(this)" data-i18n="form_submit">Подготовить письмо</button>
+        <p class="form-note"><span data-i18n="form_note">Для отправки завершите письмо в почтовом приложении. Если оно не открылось, напишите на</span> <a style="color:inherit;overflow-wrap:anywhere" href="mailto:custombroker.ge@gmail.com">custombroker.ge@gmail.com</a></p><span id="cb-status" role="status"></span>
       </div>
     </div>
   </div>
@@ -843,7 +844,7 @@ const LANGS = {
     t1_name:'Простая декларация', t1_for:'Груз стоимостью до 3 000 GEL, 1–2 HS-кода', t1_price:'от 150 GEL', t1_per:'за декларацию', t1_f1:'Подбор HS-кода и расчёт платежей', t1_f2:'Проверка инвойса и упаковочного листа', t1_f3:'Подача декларации в системе', t1_f4:'Оформление 1–2 рабочих дня', t1_cta:'Рассчитать груз',
     t2_name:'Стандартное оформление', t2_for:'Коммерческие партии до 15 000 GEL', t2_price:'от 300 GEL', t2_per:'за декларацию', t2_f1:'Всё из тарифа «Простая декларация»', t2_f2:'До 10 HS-кодов в одной партии', t2_f3:'Сопровождение при досмотре', t2_f4:'Связь с инспектором — на нашей стороне', t2_f5:'Отчёт и полный пакет документов', t2_cta:'Получить КП за 30 минут',
     t3_name:'Сложное оформление', t3_for:'Косметика, БАДы, фарма, реэкспорт, СЭЗ, временный ввоз', t3_price:'от 450 GEL', t3_per:'цена фиксируется до старта', t3_f1:'Неограниченное число HS-кодов', t3_f2:'Сертификаты и разрешения Минздрава', t3_f3:'Фитосанитарные / вет. заключения', t3_f4:'Режимы СЭЗ Поти и Кутаиси', t3_f5:'Споры и апелляции при задержании', t3_cta:'Обсудить груз',
-    ex1_tag:'+40%', ex1_name:'Срочное оформление', ex1_desc:'Выпуск в день обращения — при готовых документах.',
+    ex1_tag:'+40%', ex1_name:"Срочное оформление декларации", ex1_desc:'Выпуск в день обращения — при готовых документах.',
     ex2_tag:'−20–30%', ex2_name:'Абонемент импортёра', ex2_desc:'От 5 деклараций в месяц. Личный брокер и приоритет.',
     ex3_tag:'−10%', ex3_name:'Брокер + перевозка', ex3_desc:'Скидка при заказе доставки через Cargo Rapido.',
     pricing_note:'Государственные сборы и налоги (пошлина 0/5/12%, НДС 18%) оплачиваются отдельно. Точный расчёт — за 30 минут.',
@@ -859,7 +860,7 @@ const LANGS = {
     sec_services_tag:'Услуги', sec_services_title:'Полный спектр таможенных услуг',
     sec_services_desc:'От расчёта пошлин до получения груза — берём на себя все этапы оформления.',
     sc1_tag:'Основное', sc1_title:'Таможенное оформление', sc1_desc:'Полное сопровождение груза через таможню Грузии. Декларирование, расчёт пошлин, подача документов.',
-    sc2_tag:'Точность', sc2_title:'Классификация и HS-коды', sc2_desc:'Правильная классификация товара = минимальная ставка пошлины. Найдём оптимальный HS-код.',
+    sc2_tag:'Точность', sc2_title:'Классификация и HS-коды', sc2_desc:"Проверим описание, материал и назначение товара, чтобы уточнить его HS-код.",
     sc3_tag:'Документы', sc3_title:'Сертификация товаров', sc3_desc:'Получение разрешений, сертификатов соответствия, фитосанитарных и ветеринарных заключений.',
     sc4_tag:'СИЗ', sc4_title:'Сопровождение резидентов СИЗ', sc4_desc:'Таможенное оформление на въезде и выезде из зон Поти и Кутаиси. Растаможка при выходе в Грузию, реэкспорт в СНГ, доставка через собственную логистику.',
     sc5_tag:'Транзит', sc5_title:'Транзитное оформление', sc5_desc:'Грузия — ключевой транзитный коридор. Оформляем транзит через все КПП.',
@@ -891,7 +892,7 @@ const LANGS = {
     form_title:'Запрос на оформление', form_name:'Ваше имя', form_phone:'Телефон / WhatsApp',
     form_from:'Откуда везёте груз', form_choose:'— Выберите страну —', form_other:'Другая страна',
     form_goods:'Тип товара и стоимость', ph_goods:'Например: электроника, 20 000 USD, 5 тонн...',
-    form_submit:'Отправить заявку →', form_note:'🔒 Данные конфиденциальны · Ответим за 30 минут',
+    form_submit:"Подготовить письмо", form_note:"Для отправки завершите письмо в почтовом приложении. Если оно не открылось, напишите на",
     footer_desc:'Профессиональные таможенные услуги в Грузии. С 2016 года. Более 1200 успешных оформлений.',
     footer_services:'Услуги', footer_contacts:'Контакты',
     footer_copy:'© 2024 CustomBroker.ge · Все права защищены',
@@ -900,7 +901,7 @@ const LANGS = {
     agent_name:'Ана · Таможенный эксперт',
     welcome:'Привет! Я Ана, AI-консультант по таможне Грузии 🇬🇪<br><br>Помогу рассчитать пошлины, разобраться с документами или объяснить процедуры. Спрашивайте!',
     q1:'💰 Стоимость', q2:'📄 Документы', q3:'🏭 СЭЗ Поти', q4:'⏱ Сроки',
-    ph_name:'Имя Фамилия', form_sent:'✅ Заявка принята!',
+    ph_name:'Имя Фамилия',
   },
   ge: {
     nav_services:'სერვისები', nav_how:'გამოცდილება', nav_why:'ჩვენს შესახებ', nav_pricelist:'ფასები', nav_pricing:'ტარიფები', nav_news:'სიახლეები', nav_cta:'კონსულტაცია',
@@ -925,7 +926,7 @@ const LANGS = {
     t1_name:'მარტივი დეკლარაცია', t1_for:'ტვირთი 3 000 ლარამდე, 1–2 HS-კოდი', t1_price:'150 ლარიდან', t1_per:'ერთ დეკლარაციაზე', t1_f1:'HS-კოდის შერჩევა და გადასახადების გაანგარიშება', t1_f2:'ინვოისის შემოწმება', t1_f3:'დეკლარაციის რეგისტრაცია', t1_f4:'განბაჟება 1–2 სამუშაო დღეში', t1_cta:'ღირებულების გაანგარიშება',
     t2_name:'სტანდარტული განბაჟება', t2_for:'კომერციული პარტიები 15 000 ლარამდე', t2_price:'300 ლარიდან', t2_per:'ერთ დეკლარაციაზე', t2_f1:'ყველაფერი მარტივი დეკლარაციიდან', t2_f2:'10-მდე HS-კოდი', t2_f3:'თანხლება დათვალიერებისას', t2_f4:'კომუნიკაცია ინსპექტორთან', t2_f5:'დოკუმენტების სრული პაკეტი', t2_cta:'შეთავაზება 30 წუთში',
     t3_name:'რთული განბაჟება', t3_for:'კოსმეტიკა, ბადები, ფარმაცია, რეექსპორტი, თიზ', t3_price:'450 ლარიდან', t3_per:'ფასი ფიქსირდება დაწყებამდე', t3_f1:'HS-კოდების შეუზღუდავი რაოდენობა', t3_f2:'სერტიფიკატები და ნებართვები', t3_f3:'ფიტოსანიტარული დასკვნები', t3_f4:'ფოთისა და ქუთაისის თიზ', t3_f5:'დავები და აპელაციები', t3_cta:'ტვირთის განხილვა',
-    ex1_tag:'+40%', ex1_name:'სასწრაფო განბაჟება', ex1_desc:'გაშვება მიმართვის დღესვე.',
+    ex1_tag:'+40%', ex1_name:"დეკლარაციის დაჩქარებული გაფორმება", ex1_desc:'გაშვება მიმართვის დღესვე.',
     ex2_tag:'−20–30%', ex2_name:'იმპორტიორის აბონემენტი', ex2_desc:'თვეში 5+ დეკლარაცია. პირადი ბროკერი.',
     ex3_tag:'−10%', ex3_name:'ბროკერი + გადაზიდვა', ex3_desc:'ფასდაკლება Cargo Rapido-თი მიწოდებისას.',
     pricing_note:'სახელმწიფო მოსაკრებლები (ბაჟი 0/5/12%, დღგ 18%) იხდება ცალკე. ზუსტ გაანგარიშებას გამოგიგზავნით 30 წუთში.',
@@ -941,7 +942,7 @@ const LANGS = {
     sec_services_tag:'სერვისები', sec_services_title:'საბაჟო სერვისების სრული სპექტრი',
     sec_services_desc:'ბაჟის გაანგარიშებიდან ტვირთის მიღებამდე — ყველა ეტაპს ჩვენ ვასრულებთ.',
     sc1_tag:'ძირითადი', sc1_title:'საბაჟო გაფორმება', sc1_desc:'ტვირთის სრული მხარდაჭერა საქართველოს საბაჟოში. დეკლარირება, ბაჟის გამოთვლა, დოკუმენტების წარდგენა.',
-    sc2_tag:'სიზუსტე', sc2_title:'კლასიფიკაცია და HS-კოდები', sc2_desc:'სწორი კლასიფიკაცია = მინიმალური ბაჟი. ოპტიმალური HS-კოდი თქვენი ტვირთისთვის.',
+    sc2_tag:'სიზუსტე', sc2_title:'კლასიფიკაცია და HS-კოდები', sc2_desc:"საქონლის აღწერის, მასალისა და დანიშნულების მიხედვით შევამოწმებთ HS კოდს.",
     sc3_tag:'დოკუმენტები', sc3_title:'საქონლის სერტიფიცირება', sc3_desc:'ნებართვების, შესაბამისობის სერტიფიკატებისა და სანიტარული დასკვნების მიღება.',
     sc4_tag:'შეღავათები', sc4_title:'თავისუფალ ზონაში რეგისტრაცია', sc4_desc:'ფოთი და ქუთაისის სეზ: 0% დღგ, 0% ბაჟი. დაგვეხმარება რეგისტრაციაში.',
     sc5_tag:'ტრანზიტი', sc5_title:'ტრანზიტული გაფორმება', sc5_desc:'საქართველო — ევრაზიის ძირითადი ტრანზიტული კვანძი. ყველა გამშვებ პუნქტზე ვმუშაობთ.',
@@ -971,9 +972,9 @@ const LANGS = {
     sec_contact_tag:'კონტაქტი', sec_contact_title:'მიიღეთ კონსულტაცია', sec_contact_desc:'30 წუთში გიპასუხებთ სამუშაო დროს. ან ჰკითხეთ AI-კონსულტანტ ანას — ახლავე.',
     ci_office:'ოფისი', ci_phone:'ტელეფონი / WhatsApp', ci_hours:'სამუშაო საათები', ci_hours_val:'ორშ-პარ 9:00–18:00 · AI 24/7',
     form_title:'გაფორმების მოთხოვნა', form_name:'თქვენი სახელი', form_phone:'ტელეფონი / WhatsApp',
-    form_from:'საიდან ტვირთი?', form_choose:'— აირჩიეთ ქვეყანა —', form_other:'სხვა ქვეყანა',
+    form_from:'გამოგზავნის ქვეყანა', form_choose:'— აირჩიეთ ქვეყანა —', form_other:'სხვა ქვეყანა',
     form_goods:'საქონლის სახეობა და ღირებულება', ph_goods:'მაგ: ელექტრონიკა, 20 000 USD, 5 ტონა...',
-    form_submit:'გაგზავნეთ მოთხოვნა →', form_note:'🔒 მონაცემები კონფიდენციალურია · 30 წუთში გიპასუხებთ',
+    form_submit:"წერილის მომზადება", form_note:"გააგზავნეთ წერილი ელფოსტის აპიდან. თუ აპი არ გაიხსნა, მოგვწერეთ",
     footer_desc:'პროფესიონალური საბაჟო სერვისები საქართველოში. 2016 წლიდან. 1200+ წარმატებული გაფორმება.',
     footer_services:'სერვისები', footer_contacts:'კონტაქტი',
     footer_copy:'© 2024 CustomBroker.ge · ყველა უფლება დაცულია',
@@ -982,7 +983,7 @@ const LANGS = {
     agent_name:'ანა · საბაჟო ექსპერტი',
     welcome:'გამარჯობა! მე ვარ ანა, AI-კონსულტანტი საქართველოს საბაჟოზე 🇬🇪<br><br>დაგეხმარებით ბაჟის გამოთვლაში, დოკუმენტაციაში ან პროცედურების განმარტებაში. კითხეთ!',
     q1:'💰 ღირებულება', q2:'📄 დოკუმენტები', q3:'🏭 სეზ ფოთი', q4:'⏱ ვადები',
-    ph_name:'სახელი გვარი', form_sent:'✅ მოთხოვნა მიღებულია!',
+    ph_name:'სახელი გვარი',
   },
   en: {
     nav_services:'Services', nav_how:'Process', nav_why:'About', nav_pricelist:'Rates', nav_pricing:'Plans', nav_news:'News', nav_cta:'Get Consultation',
@@ -1007,7 +1008,7 @@ const LANGS = {
     t1_name:'Simple declaration', t1_for:'Cargo up to 3,000 GEL, 1–2 HS codes', t1_price:'from 150 GEL', t1_per:'per declaration', t1_f1:'HS code classification and duty calculation', t1_f2:'Invoice and packing list review', t1_f3:'Declaration filing', t1_f4:'Clearance in 1–2 business days', t1_cta:'Get a quote',
     t2_name:'Standard clearance', t2_for:'Commercial shipments up to 15,000 GEL', t2_price:'from 300 GEL', t2_per:'per declaration', t2_f1:'Everything in Simple declaration', t2_f2:'Up to 10 HS codes', t2_f3:'Support during inspection', t2_f4:'We handle customs communication', t2_f5:'Full document package', t2_cta:'Quote in 30 minutes',
     t3_name:'Complex clearance', t3_for:'Cosmetics, supplements, pharma, re-export, FIZ', t3_price:'from 450 GEL', t3_per:'price fixed before we start', t3_f1:'Unlimited HS codes', t3_f2:'Certificates and permits', t3_f3:'Phytosanitary clearances', t3_f4:'Poti and Kutaisi FIZ regimes', t3_f5:'Disputes and appeals', t3_cta:'Discuss your cargo',
-    ex1_tag:'+40%', ex1_name:'Express clearance', ex1_desc:'Same-day release when documents are ready.',
+    ex1_tag:'+40%', ex1_name:"Urgent declaration processing", ex1_desc:'Same-day release when documents are ready.',
     ex2_tag:'−20–30%', ex2_name:'Importer subscription', ex2_desc:'5+ declarations/month. Dedicated broker.',
     ex3_tag:'−10%', ex3_name:'Broker + freight', ex3_desc:'Discount when shipping with Cargo Rapido.',
     pricing_note:'Government duties and taxes (0/5/12%, VAT 18%) are paid separately to the Georgian Treasury. Exact calculation within 30 minutes.',
@@ -1023,7 +1024,7 @@ const LANGS = {
     sec_services_tag:'Services', sec_services_title:'Full Range of Customs Services',
     sec_services_desc:'From duty calculation to cargo release — we handle every step of the process.',
     sc1_tag:'Core', sc1_title:'Customs Clearance', sc1_desc:'Full cargo support through Georgian customs. Declaration, duty calculation, document submission for any goods.',
-    sc2_tag:'Accuracy', sc2_title:'HS Code Classification', sc2_desc:'Correct classification = minimum duty rate. Our experts find the optimal HS code for your cargo.',
+    sc2_tag:'Accuracy', sc2_title:'HS Code Classification', sc2_desc:"We check the product description, material and use to help identify the HS code.",
     sc3_tag:'Documents', sc3_title:'Goods Certification', sc3_desc:'Obtaining permits, conformity certificates, phytosanitary and veterinary conclusions for import to Georgia.',
     sc4_tag:'Benefits', sc4_title:'Free Industrial Zone Registration', sc4_desc:'Poti & Kutaisi FIZ: 0% VAT, 0% duties for re-export. We help you register and start operations.',
     sc5_tag:'Transit', sc5_title:'Transit Processing', sc5_desc:'Georgia is a key transit corridor between Europe and Asia. We process transit through all checkpoints.',
@@ -1053,9 +1054,9 @@ const LANGS = {
     sec_contact_tag:'Contact', sec_contact_title:'Get a Consultation', sec_contact_desc:'We reply within 30 minutes during business hours. Or ask AI consultant Ana right now — free of charge.',
     ci_office:'Office', ci_phone:'Phone / WhatsApp', ci_hours:'Working hours', ci_hours_val:'Mon-Fri 9:00–18:00 · AI 24/7',
     form_title:'Clearance Request', form_name:'Your Name', form_phone:'Phone / WhatsApp',
-    form_from:'Country of origin', form_choose:'— Select country —', form_other:'Other country',
+    form_from:'Shipping country', form_choose:'— Select country —', form_other:'Other country',
     form_goods:'Goods type & approximate value', ph_goods:'e.g. electronics, $20,000, 5 tons...',
-    form_submit:'Submit Request →', form_note:'🔒 Data is confidential · Reply within 30 minutes',
+    form_submit:"Prepare an email", form_note:"Finish sending in your email app. If it does not open, write to",
     footer_desc:'Professional customs services in Georgia. Since 2016. Over 1,200 successful clearances.',
     footer_services:'Services', footer_contacts:'Contacts',
     footer_copy:'© 2024 CustomBroker.ge · All rights reserved',
@@ -1064,16 +1065,22 @@ const LANGS = {
     agent_name:'Ana · Customs Expert',
     welcome:"Hi! I'm Ana, AI customs consultant for Georgia 🇬🇪<br><br>I can help you calculate duties, understand documents, or explain procedures. Ask away!" ,
     q1:'💰 Pricing', q2:'📄 Documents', q3:'🏭 Poti FIZ', q4:'⏱ Timelines',
-    ph_name:'First Last', form_sent:'✅ Request received!',
+    ph_name:'First Last',
   }
 };
 
+Object.assign(LANGS.ru,{"cb_import": "Импорт в Грузию", "cb_export": "Экспорт из Грузии", "cb_class": "Классификация товара", "cb_urgent": "Срочное оформление T1", "cb_error": "Укажите имя, телефон и товар.", "cb_prompt": "Импорт в Грузию. Товар, количество, стоимость и валюта инвойса", "cb_path": "/import-georgia/"});
+Object.assign(LANGS.en,{"cb_import": "Imports into Georgia", "cb_export": "Exports from Georgia", "cb_class": "Product classification", "cb_urgent": "Urgent T1 processing", "cb_error": "Enter your name, phone and product details.", "cb_prompt": "Import into Georgia. Product, quantity, invoice amount and currency", "cb_path": "/en/import-georgia/"});
+Object.assign(LANGS.ge,{"cb_import": "იმპორტი საქართველოში", "cb_export": "ექსპორტი საქართველოდან", "cb_class": "საქონლის კლასიფიკაცია", "cb_urgent": "T1-ის დაჩქარებული გაფორმება", "cb_error": "მიუთითეთ სახელი, ტელეფონი და საქონელი.", "cb_prompt": "იმპორტი საქართველოში. საქონელი, რაოდენობა, ინვოისის თანხა და ვალუტა", "cb_path": "/ka/import-georgia/"});
 let currentLang = 'ru';
 let T = LANGS.ru;
 
 function setLang(lang, btn) {
   currentLang = lang;
   T = LANGS[lang];
+  document.getElementById('cb-import').href=T.cb_path;
+  const message=document.getElementById('cb-message');
+  if(message.dataset.service)queueMicrotask(()=>{message.placeholder=message.dataset.service==='import'?T.cb_prompt:T.cb_export});
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1118,27 +1125,40 @@ function toggleFaq(el) {
 }
 
 // ─── FORM ───
+const cbBox=document.getElementById('contactForm');
+function cbPrepare(task){
+ const msg=cbBox.querySelector('[name=message]');
+ msg.dataset.service=task;
+ msg.placeholder=task==='import'?T.cb_prompt:T.cb_export;
+}
+document.querySelector('[data-cb-task]').addEventListener('click',()=>cbPrepare('export'));
+document.querySelectorAll('a[href="#contact"]:not([data-cb-task])').forEach(link=>link.addEventListener('click',()=>{
+ const msg=cbBox.querySelector('[name=message]');
+ delete msg.dataset.service;msg.placeholder=T.ph_goods;document.getElementById('cb-status').textContent='';
+}));
+function cbOpen(){
+ const match=location.hash.match(/^#(home|pricing|import)-(ru|ka|en)$/);
+ if(!match)return;
+ const lang=match[2]==='ka'?'ge':match[2];
+ setLang(lang,document.querySelectorAll('.lang-btn')[['ru','ge','en'].indexOf(lang)]);
+ if(match[1]==='import')cbPrepare('import');
+ if(match[1]!=='home')document.getElementById(match[1]==='pricing'?'pricing':'contact').scrollIntoView();
+}
+window.addEventListener('load',cbOpen);
+window.addEventListener('hashchange',cbOpen);
 function submitForm(btn) {
-  const form = btn.closest('form') || document.getElementById('contactForm');
-  const name = form ? form.querySelector('[name=name]') : null;
-  const phone = form ? form.querySelector('[name=phone]') : null;
-  const msg = form ? form.querySelector('[name=message]') : null;
-  const orig = btn.innerHTML;
-  btn.innerHTML = '⏳...';
-  btn.disabled = true;
-
-  const body = encodeURIComponent(
-    'Имя: ' + (name&&name.value||'—') + '\n' +
-    'Телефон: ' + (phone&&phone.value||'—') + '\n' +
-    'Сообщение: ' + (msg&&msg.value||'—')
-  );
-  const subject = encodeURIComponent('Заявка с custombroker.ge');
-
-  // Отправляем через mailto
-  window.location.href = 'mailto:custombroker.ge@gmail.com?subject=' + subject + '&body=' + body;
-  btn.innerHTML = T.form_sent || '✅ Заявка отправлена!';
-  btn.style.background = '#2ecc71';
-  setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; btn.style.background = ''; }, 4000);
+ const el=k=>cbBox.querySelector('[name='+k+']');
+ const status=document.getElementById('cb-status');
+ for(const k of ['name','phone','message']){
+  if(!el(k).value.trim()||(k==='phone'&&el(k).value.replace(/\D/g,'').length<7)){
+   status.textContent=T.cb_error;el(k).focus();return;
+  }
+ }
+ const body=[el('message').dataset.service==='import'?T.cb_import:el('message').dataset.service==='export'?T.cb_export:'',
+ T.form_name+' — '+el('name').value.trim(),T.form_phone+' — '+el('phone').value.trim(),
+ T.form_from+' — '+(el('origin').value||'—'),T.form_goods+' — '+el('message').value.trim()].filter(Boolean).join('\n');
+ status.textContent=T.form_note+' custombroker.ge@gmail.com';
+ location.href='mailto:custombroker.ge@gmail.com?subject='+encodeURIComponent('CustomBroker Georgia • '+T.form_goods)+'&body='+encodeURIComponent(body);
 }
 
 // ─── CHAT ───
