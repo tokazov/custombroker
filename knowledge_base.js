@@ -56,9 +56,9 @@ const KNOWLEDGE_BASE = [
   id: "duty-002",
   title: "Пошлина 0% — перечень основных товарных групп",
   url: "https://rs.ge/CommodityCodes-en",
-  summary_ru: "Нулевая ввозная пошлина (0%) применяется к: легковым и грузовым автомобилям (HS 8703, 8704), электронике и компьютерам (HS гл.84, 85), промышленному оборудованию (HS гл.84), химическому сырью (HS гл.28, 29), фармацевтике (HS гл.30), топливу и нефтепродуктам (HS 2710), удобрениям (HS гл.31), металлопрокату (HS гл.72, 73), строительным материалам (цемент, стекло, кабель), тканям-сырью (HS гл.50–55).",
-  summary_en: "0% duty: cars (8703,8704), electronics (ch.84,85), industrial equipment, chemicals, pharma, fuel, fertilizers, steel, construction materials.",
-  hs_codes: ["8703","8704","8471","8517","3004","2710"],
+  summary_ru: "Нулевая ввозная пошлина (0%) применяется к: грузовым автомобилям (HS 8704), электронике и компьютерам (HS гл.84, 85), промышленному оборудованию (HS гл.84), химическому сырью (HS гл.28, 29), фармацевтике (HS гл.30), топливу и нефтепродуктам (HS 2710), удобрениям (HS гл.31), металлопрокату (HS гл.72, 73), строительным материалам (цемент, стекло, кабель), тканям-сырью (HS гл.50–55).",
+  summary_en: "0% duty: trucks (8704), electronics (ch.84,85), industrial equipment, chemicals, pharma, fuel, fertilizers, steel, construction materials.",
+  hs_codes: ["8704","8471","8517","3004","2710"],
   topics: ["пошлина","нулевая ставка","электроника","авто"],
   last_verified: "2025-06-01",
   effective_date: "2024-01-01"
@@ -124,36 +124,36 @@ const KNOWLEDGE_BASE = [
 // ══════════════════════════════════════════
 {
   id: "excise-001",
-  title: "Акциз на автомобили — формула расчёта",
+  title: "Акциз 8703 — возраст и объём двигателя",
   url: "https://matsne.gov.ge/ka/document/view/1043717",
-  summary_ru: "Акцизный налог на ввоз автомобилей рассчитывается по формуле: объём двигателя (куб.см) × ставка (GEL/куб.см) × количество лет эксплуатации сверх 3-х льготных. Авто возрастом до 3 лет — акциз минимальный. Электромобили до 2026 года — акциз 0. Акциз уплачивается вместе с другими таможенными платежами до выпуска.",
-  summary_en: "Car excise = engine volume (cc) × rate (GEL/cc) × (years old − 3 grace years). EVs: 0 excise until 2026.",
+  summary_ru: "Ст. 188. Возраст для импорта — год регистрации декларации минус год выпуска. Акциз обычного легкового авто с ДВС равен точному объёму в см³, умноженному на ставку. С 02.04.2026 проверьте ст. 2 закона №1477 для ранее начатых перевозок. Уточните тип двигателя, расположение и перенос руля, особую категорию и право на льготы.",
+  summary_en: "Art. 188. Age at import is the declaration registration year minus production year. For ordinary combustion cars multiply exact cc by the applicable rate. Check transitional Article 2 of Law 1477, powertrain, steering, conversion, special category and relief.",
   hs_codes: ["8703"],
   topics: ["акциз","авто","расчёт"],
-  last_verified: "2025-06-01",
-  effective_date: "2024-01-01"
+  last_verified: "2026-12-28",
+  effective_date: "2026-04-02"
 },
 {
   id: "excise-002",
-  title: "Ставки акциза на автомобили — таблица 2024–2025",
+  title: "Акциз 8703 — базовые ставки и гибриды",
   url: "https://matsne.gov.ge/ka/document/view/1043717",
-  summary_ru: "Ставки акциза на авто по объёму двигателя (за 1 куб.см за 1 год): до 3000 куб.см — 0.05 GEL; от 3001 до 4000 куб.см — 0.07 GEL; свыше 4000 куб.см — 0.10 GEL. Пример: авто 2.0л (2000 куб.см), возраст 7 лет → 2000 × 0.05 × (7−3) = 400 GEL акциза. Уточняйте актуальные ставки на rs.ge или у брокера.",
-  summary_en: "Car excise rates: up to 3000cc — 0.05 GEL/cc/yr; 3001-4000cc — 0.07; over 4000cc — 0.10. Example: 2.0L, 7yo → 2000×0.05×4 = 400 GEL.",
+  summary_ru: "С 02.04.2026 обычный негибридный легковой автомобиль 8703 с ДВС и заводским левым рулём — 1,50 GEL/см³ в 0–6 лет включительно, 4,50 GEL/см³ с 7 лет. Леворульный гибрид без переноса руля 0–6 лет — снижение на 60% до 0,60 GEL/см³, с 7 лет — 4,50 GEL/см³. Для правого или перенесённого руля, электрических, классических и спортивных авто правила иные.",
+  summary_en: "From 2 April 2026 an ordinary factory-LHD non-hybrid combustion car pays GEL 1.50/cc aged 0–6 or 4.50/cc aged 7+. A factory-LHD hybrid without steering conversion pays 0.60/cc (60% reduction) aged 0–6 or 4.50/cc aged 7+. RHD, converted steering, EVs, classic and sports cars have separate rules.",
   hs_codes: ["8703"],
   topics: ["акциз","авто","ставки"],
-  last_verified: "2025-06-01",
-  effective_date: "2024-01-01"
+  last_verified: "2026-12-28",
+  effective_date: "2026-04-02"
 },
 {
   id: "excise-003",
-  title: "Акциз на авто старше 8 лет — повышение с 2025 года",
+  title: "Акциз 8703 — правый или перенесённый руль и электромобили",
   url: "https://matsne.gov.ge/ka/document/view/1043717",
-  summary_ru: "С 2025 года для автомобилей возрастом свыше 8 лет введён повышающий коэффициент к акцизу. Базовый акциз умножается на 1.5. Это существенно увеличивает стоимость растаможки старых авто. Электромобили под эту меру не подпадают (акциз 0 до 2026). Рекомендуем уточнять расчёт у специалиста до покупки авто.",
-  summary_en: "From 2025: cars older than 8 years get excise ×1.5 multiplier. EVs exempt (0 excise until 2026). Verify current amounts before purchasing.",
+  summary_ru: "Ст. 188(15–17). При правом или перенесённом руле для авто по пп. 12–13 применяется тройная базовая ставка без скидки гибрида — 4,50 GEL/см³ в 0–6 лет, 13,50 GEL/см³ с 7 лет. Для электромобилей 8703 с правым или перенесённым рулём акциз 3 000 GEL за машину, с заводским левым рулём без переноса — освобождение (ст. 194). Электромобили 8703 освобождены от пошлины (ст. 199). Проверьте классификацию и документы.",
+  summary_en: "Art. 188(15–17). RHD or converted steering under paras 12–13 triples base excise without a hybrid discount to GEL 4.50/cc aged 0–6 or 13.50/cc aged 7+. For EVs under 8703, RHD or relocated steering means GEL 3,000 excise per car. Unconverted factory-LHD EVs are excise-exempt. EVs under 8703 are duty-exempt. Check classification and documents.",
   hs_codes: ["8703"],
   topics: ["акциз","авто","2025"],
-  last_verified: "2025-06-01",
-  effective_date: "2025-01-01"
+  last_verified: "2026-12-28",
+  effective_date: "2026-04-02"
 },
 {
   id: "excise-004",
@@ -481,21 +481,21 @@ const KNOWLEDGE_BASE = [
 // ══════════════════════════════════════════
 {
   id: "goods-auto-001",
-  title: "Легковые автомобили (HS 8703) — полный расчёт при ввозе",
+  title: "Легковые автомобили 8703 — пошлина, НДС и акциз",
   url: "https://matsne.gov.ge/ka/document/view/1043717",
-  summary_ru: "Ввоз легкового авто в Грузию: пошлина 0% (не взимается); НДС 18% от таможенной стоимости; акциз — по формуле (объём двигателя куб.см × ставку GEL/куб.см × количество лет свыше 3). Электромобили (HS 8703.80) — акциз 0 до 2026. Итоговая стоимость = НДС + акциз. Важно: нотариально заверенный перевод ПТС/Title при необходимости.",
-  summary_en: "Car import: 0% duty + 18% VAT on customs value + excise (cc × rate × (years - 3)). EVs: 0 excise until 2026. Total = VAT + excise only.",
+  summary_ru: "Если подтверждён код 8703 для легкового автомобиля, импорт освобождён от НДС как для физлица, так и для компании независимо от регистрации плательщиком НДС (ст. 173). По ст. 197(6) стандартная пошлина без льгот для ДВС — 0,05 GEL/см³ плюс 5% базы за каждый год эксплуатации. Акциз считают отдельно по ст. 188 с учётом возраста, двигателя и руля. Для электромобилей особые правила. Сборы отдельно. Нотариально заверенный перевод ПТС/Title при необходимости.",
+  summary_en: "Confirmed passenger cars under 8703 are import VAT-exempt for individuals and companies irrespective of VAT registration. Standard combustion engine duty is GEL 0.05/cc plus 5% of the base for each year of use. Check Article 188 for excise, age, powertrain and steering. EV rules and fees are separate.",
   hs_codes: ["8703"],
   topics: ["авто","импорт","акциз","ндс"],
-  last_verified: "2025-06-01",
-  effective_date: "2024-01-01"
+  last_verified: "2026-12-28",
+  effective_date: "2026-04-02"
 },
 {
   id: "goods-auto-002",
   title: "Авто б/у — оценка таможенной стоимости",
   url: "https://rs.ge",
-  summary_ru: "Таможня Грузии вправе скорректировать заявленную стоимость б/у автомобиля, если инвойс кажется заниженным. Используются рыночные базы (Eurotax, Schwacke, DAT, NADA, Kelley Blue Book). При корректировке доначисляется НДС и акциз. Оспорить корректировку можно в письменном заявлении с аргументами (техническое состояние, пробег, аварии). Реальная рыночная цена = надёжная база для декларирования.",
-  summary_en: "Georgia customs may adjust declared value of used cars using Eurotax/Schwacke/NADA/KBB references. Additional VAT and excise assessed. Can appeal with written justification (condition, mileage).",
+  summary_ru: "Таможня Грузии вправе скорректировать заявленную стоимость б/у автомобиля, если инвойс кажется заниженным. Используются рыночные базы (Eurotax, Schwacke, DAT, NADA, Kelley Blue Book). Сама корректировка цены легкового авто 8703 не отменяет освобождение от импортного НДС и не меняет акциз, рассчитанный по объёму и ставке. Оспорить корректировку можно в письменном заявлении с аргументами (техническое состояние, пробег, аварии). Реальная рыночная цена = надёжная база для декларирования.",
+  summary_en: "Georgia customs may adjust declared value of used cars using Eurotax/Schwacke/NADA/KBB references. A valuation change alone does not remove import VAT exemption or change volume-based excise for passenger cars under 8703. Can appeal with written justification (condition, mileage).",
   hs_codes: ["8703"],
   topics: ["авто","оценка","таможенная стоимость"],
   last_verified: "2025-06-01",
@@ -790,14 +790,14 @@ const KNOWLEDGE_BASE = [
 },
 {
   id: "calc-003",
-  title: "Пример расчёта — авто $20,000, двигатель 2.0л, 7 лет",
+  title: "Пример 8703 — бензиновый седан, 2 000 см³, семь лет",
   url: "https://matsne.gov.ge/ka/document/view/1043717",
-  summary_ru: "Пример для авто: цена $20,000 CIF; пошлина 0%; НДС 18% от $20,000 = $3,600; акциз: 2000 куб.см × 0.05 GEL/куб.см × (7-3) лет = 400 GEL ≈ $148; итого: $3,600 + 148 = ~$3,748. Важно: реальные цифры зависят от актуального курса GEL/USD и точных ставок — уточняйте у брокера перед покупкой.",
-  summary_en: "Car example: $20,000 CIF, 2.0L, 7 years: 0% duty + VAT $3,600 + excise 400 GEL ≈ $148 = total ~$3,748. Real figures depend on current GEL/USD rate and exact applicable rates.",
+  summary_ru: "Только пример для обычного негибридного бензинового седана 8703 с заводским левым рулём без льгот и переходных оснований. Выпуск 2019, декларация в декабре 2026, эксплуатация семь лет. Пошлина 2 000 × 0,05 × 1,35 = 135 GEL. Акциз 2 000 × 4,50 = 9 000 GEL. Импорт освобождён от НДС. Итого 9 135 GEL без сборов и услуг.",
+  summary_en: "Example only, ordinary factory-LHD non-hybrid petrol car 8703, no relief or transitional rules. Built 2019, declared December 2026, seven years of use. Duty 2,000 × 0.05 × 1.35 = GEL 135. Excise 2,000 × 4.50 = GEL 9,000. Import VAT-exempt. Total GEL 9,135 before fees.",
   hs_codes: ["8703"],
   topics: ["расчёт","пример","авто","акциз"],
-  last_verified: "2025-06-01",
-  effective_date: "2024-01-01"
+  last_verified: "2026-12-28",
+  effective_date: "2026-04-02"
 },
 {
   id: "calc-004",
