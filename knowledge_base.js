@@ -899,7 +899,68 @@ const KB_META = {
 };
 
 // ── Поиск по базе ──────────────────────────────────────────
+// Query intent only. A model name is not proof of customs classification.
+function kb_car_intent(query) {
+  const q = query.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
+  const words = q.split(' ');
+  const has = re => words.some(w => re.test(w));
+  const code = has(/^(?:hs)?8703(?:\d{2,6})?$/);
+  const parts = has(/^(?:parts?|spares?|accessories|tyres?|tires?|wheels?|batteries|battery|bumpers?|doors?|brakes?|seats?|запчяст.*|бампер.*|аккумулятор.*|(?:авто)?запчас.*|шин[аы]|детал(?:ь|и|ей|ями)|ნაწილ.*|ავტონაწილ.*|სათადარიგო)$/);
+  const truck = has(/^(?:trucks?|lorry|lorries|pickups?|vans?|tractors?|trailers?|buses|bus|motorcycles?|грузов(?:ик.*|ая|ое|ой|ые|ого|ую|ых)|фур[ауы]|пикап.*|автобус.*|мотоцикл.*|სატვირთო.*|ავტობუს.*)$/) || /cargo vehicle|pick up|грузовая машин/.test(q);
+  const model = has(/^(?:benta[yij]g[ao]|bentaygaს|бент[ае][йи]г[аиуы]|ბენტაიგა|camry|камри|corolla|prius|приус)$/);
+  const car = has(/^(?:cars?|sedans?|suvs?|automobiles?|авто|автомобил(?:ь|я|ей|и|ем|ю|е|ям|ями)|автомобіль|легковушк.*|седан.*|электромобил.*|ავტომობილ.*)$/)
+    || /(?:легков\p{L}* машин|მსუბუქი მანქან|pass?enger vehicl)/u.test(q);
+  const vague = has(/^(?:vehic?les?|vehicels?|vehciles?|vehicals?|auto|машин(?:а|у|ы|е|ой)|მანქან.*|bentl?e?y|bentely|bentayg.*|б[еэ]нтли|ბენტლი|toyota|тойота|bmw|бмв|ford|mercedes|мерседес|audi|tesla|lexus|honda|nissan|hyundai|kia|volkswagen)$/);
+  const component = /(?:engine|motor) (?:for|from)|(?:car|vehicle) engine|двигател[ья] (?:от|для)|двигатель отдельно/.test(q);
+  const transportCode = has(/^(?:hs)?870[48]\d*$/);
+  const passenger = code || model || car;
+  // Check assemblies before accepting a model or a proposed HS code.
+  const assembly = has(/^(?:gearbox(?:es)?|[ам]кпп|трансмисси[яиюей]|дифференциал[а-я]*|ტრანსმისი.*|დიფერენციალ.*|კარობკ.*)$/)
+    || /(?:^| )(?:gear box(?:es)?|(?:engine|cylinder) blocks?|короб(?:к[а-я]*|ок) передач|блок[а-я]* (?:двигателя|цилиндров))(?: |$)/.test(q)
+    || /(?:გადაცემათა|გადაცემის|სიჩქარეთა|სიჩქარის|სიჩქარეების|ავტომატური|მექანიკური) კოლოფ|ძრავის ბლოკ/.test(q);
+  if (assembly || /^(?:transmissions?|differentials?|engine|двигатель|ძრავი)$/.test(q)) return 'clarify';
+  if (!passenger && !truck && !transportCode && !/автозапчас|ავტონაწილ/.test(q)) {
+    if (!vague || /стиральн|швейн|промышленн|სარეცხ|equipment|machinery/.test(q)) return '';
+  }
+  const looseEngine = has(/^(?:engine|двигател[ья]|ძრავი|ძრავის)$/)
+    && !/(?:with (?:an? )?(?:\d+(?: \d+)? ?(?:l|cc|litre|liter) )?(?:diesel |petrol |hybrid )?engine|engine (?:size|capacity|displacement)|объ[её]м двигателя|ძრავის მოცულობა)(?: |$)/.test(q);
+  if (looseEngine || has(/^(?:transmissions?|differentials?|кпп)$/)) return 'clarify';
+  const conflict = /(?:hs|вэд|код) *(?!8703)\d{4}/.test(q) || has(/^87(?!03)\d{2,8}$/);
+  const mixed = has(/^(?:cargo|goods|phones?|laptops?|clothes|furniture|телефон.*|мебел.*|одежд.*|ტანსაცმელ.*|ტელეფონ.*)$/);
+  if (parts || component || truck || conflict || mixed || /(?:not a |не |არ არის )(?:car|passenger|легков|авто|მსუბუქი)/.test(q)) {
+    return 'clarify';
+  }
+  // A model or a code is only a hint. Require a whole car or a described model.
+  const whole = /(?:^| )(?:cars?|sedan|suv|automobile|автомобиль|автомобиля|автомобилем|авто|легковая машина|легковой машины|легковую машину|მსუბუქი (?:მანქანა|ავტომობილი)|passenger vehicle)(?: |$)/.test(q);
+  const datedImport = has(/^(?:19|20)\d{2}$/) && has(/^(?:clear|import|clearance|ввоз|растаможить|растаможка|განბაჟება)$/);
+  const spec = /(?:^| )(?:engine (?:size|displacement|capacity)|объ[её]м двигателя|ძრავის მოცულობა|[1-9]\d?(?: \d{1,2})? ?(?:l|litres?|liters?|л|литра|литров|ლიტრიანი)|[1-9]\d{2,3} ?(?:cc|см3|სმ3))(?: |$)/.test(q);
+  if (!whole && !(model && (spec || datedImport))) return 'clarify';
+
+  // Accept only understood context. An unexplained token may name the actual item.
+  const context = q.replace(/\bnot registered for vat\b/g, ' ')
+    .replace(/(?:^| )[1-9]\d{2,3} *(?:cc|см3|სმ3)(?= |$)/g, ' ')
+    .replace(/(?:^| )[1-9]\d?(?: \d{1,2})? *(?:petrol|diesel|hybrid|л|литра|литров|ლიტრიანი|l|litres?|liters?)(?= |$)/g, ' ')
+    .split(' ').filter(Boolean);
+  const known = new Set((
+    'a an the is it my how much does cost to clear import clearance in from dubai under pay vat for private person or company whole complete used passenger car cars vehicle sedan suv automobile with engine size capacity displacement petrol diesel hybrid electric lhd rhd w12 l litre litres liter liters cc hs code ' +
+    'сколько стоит растаможить растаможка ввоз ввожу из дубая в году года есть ли ндс целый целого целую легковой легковая легкового легковую автомобиль автомобиля автомобилем авто машина машины машину с двигателем объем объём двигателя л литра литров см3 код тн вэд ' +
+    'რა ღირს წლის განბაჟება და დღგ ს მთლიანი მსუბუქი მანქანა ავტომობილი ლიტრიანი ძრავით ძრავის მოცულობა სმ3 ' +
+    'bentley бентли ბენტლი bentayga бентайга ბენტაიგა toyota тойота camry камри corolla prius приус'
+  ).split(' '));
+  return context.every(w => known.has(w) || /^(?:(?:hs)?8703(?:\d{2,6})?|(?:19|20)\d{2})$/.test(w))
+    ? 'passenger' : 'clarify';
+}
+
 function kb_search(query, maxResults = 5) {
+  const intent = kb_car_intent(query);
+  if (intent === 'passenger') {
+    const ids = ['goods-auto-001'];
+    if (/document|paperwork|документ|საბუთ|დოკუმენტ/i.test(query)) ids.push('docs-007');
+    if (/valuation|customs value|оценк|таможенн.*стоимост|საბაჟო ღირებულებ/i.test(query)) ids.push('goods-auto-002');
+    return ids.concat('excise-001','excise-002','excise-003')
+      .map(id => KNOWLEDGE_BASE.find(r => r.id === id)).filter(Boolean).slice(0, maxResults);
+  }
+  if (intent) return []; // Request classification before citing tax rules.
   const q = query.toLowerCase();
   const scores = KNOWLEDGE_BASE.map(item => {
     let score = 0;
@@ -918,7 +979,7 @@ function kb_search(query, maxResults = 5) {
     return { item, score };
   });
   return scores
-    .filter(x => x.score > 0)
+    .filter(x => x.score > 0 && !x.item.hs_codes?.includes('8703'))
     .sort((a, b) => b.score - a.score)
     .slice(0, maxResults)
     .map(x => x.item);

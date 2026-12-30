@@ -1388,6 +1388,22 @@ function _formatHsAnswer(item, lang) {
     `\n🔗 <a href="https://rs.ge/CommodityCodes-en?cat=1&tab=1" target="_blank" style="color:var(--gold)">Проверить официально на rs.ge →</a>`;
 }
 
+function _carIntent(text) {
+  if (typeof kb_car_intent === 'function') return kb_car_intent(text);
+  // Missing or stale KB script: do not guess a rate for a possible vehicle.
+  return /870[348]|авто|машин|грузов|бент|მანქან|ავტომობილ|სატვირთო|ბენტ|\bcars?\b|vehicl|bent|truck|toyota|тойота|camry|камри|corolla|prius|приус/i.test(text) ? 'clarify' : '';
+}
+const carClarify = {
+  ru:'Что вы ввозите — целый легковой автомобиль, отдельную деталь или другое транспортное средство? Уточните товар и код HS по каждой позиции, если он известен.',
+  ge:'რა შემოგაქვთ — მთლიანი მსუბუქი ავტომობილი, ცალკეული ნაწილი თუ სხვა სატრანსპორტო საშუალება? დააზუსტეთ თითოეული საქონელი და მისი HS კოდი, თუ იცით.',
+  en:'Are you importing a whole passenger car, a separate part or another vehicle? Please specify each item and its HS code if known.'
+};
+const anaPassenger = {
+  ru: 'При подтверждении кода 8703 для легкового автомобиля импорт освобождён от НДС. Для обычного ДВС без льгот пошлина — 0,05 GEL/см³ плюс 5% базы за каждый год эксплуатации. Акциз зависит от возраста, объёма, типа двигателя и расположения руля. Для электромобилей действуют отдельные правила. Проверьте подкод, документы и правила на дату декларации. Для расчёта нужны VIN, год выпуска и год декларации, точный объём ДВС в см³, тип двигателя, сторона руля и сведения о его переносе.',
+  ge: 'თუ მსუბუქი ავტომობილის კოდი 8703 დადასტურდა, იმპორტი გათავისუფლებულია დღგ-ისგან. შიდაწვის ძრავისთვის შეღავათის გარეშე იმპორტის გადასახადია 0,05 ლარი/სმ³ და საბაზო თანხის 5% ექსპლუატაციის ყოველი წლისთვის. აქციზი დამოკიდებულია ასაკზე, ძრავის მოცულობასა და ტიპზე და საჭის მდებარეობაზე. ელექტრომობილებზე სხვა წესები მოქმედებს. გადაამოწმეთ ქვეკოდი, დოკუმენტები და დეკლარირების დღეს მოქმედი წესები. გამოთვლისთვის საჭიროა VIN, გამოშვებისა და დეკლარირების წლები, შიდაწვის ძრავის ზუსტი მოცულობა სმ³-ში, ძრავის ტიპი, საჭის მხარე და ინფორმაცია მისი გადატანის შესახებ.',
+  en: 'If passenger car classification under 8703 is confirmed, import is VAT-exempt. Standard duty for combustion engines without relief is GEL 0.05/cc plus 5% of that base per year of use. Excise depends on age, engine size, powertrain and steering configuration. EVs have separate rules. Check the subheading, documents and rules on the declaration date. A calculation requires the VIN, manufacture and declaration years, exact combustion engine displacement in cc, powertrain, steering side and any steering conversion.'
+};
+
 // Smart FAQ fallback
 const FAQ_KB = {
   ru: [
@@ -1398,7 +1414,6 @@ const FAQ_KB = {
     {k:['физическ','физлицо','частное лицо','физик'],a:'Да, работаем с физическими лицами. Ввоз автомобилей, личных вещей при переезде, коммерческих партий без ИП. Пишите — разберём ваш случай.'},
     {k:['задержал','задержан','арестован','проблема','штраф'],a:'Если груз задержала таможня — свяжитесь с нами срочно: реагируем в течение часа. Анализируем причину, готовим ответ или апелляцию. В большинстве случаев решаем без штрафов. 📞'},
     {k:['китай','турция','россия','иран','европа','германия','польша'],a:'Да, работаем с грузами из любой страны: Китай, Турция, ЕС, Россия, Иран, СНГ. У каждого направления свои нюансы — HS-коды, документы, соглашения о свободной торговле. Уточните ваш маршрут.'},
-    {k:['автомобил','машина','авто'],a:passenger8703.ru.text},
   ],
   ge: [
     {k:['ღირებულება','ფასი','რა ღირს'],a:'საბაჟო გადასახადი საქართველოში: 0%, 5% ან 12% HS-კოდის მიხედვით. დღგ 18%. ჩვენი მომსახურება — 150 GEL-დან. ზუსტი გაანგარიშებისთვის აღწერეთ საქონელი. 📋'},
@@ -1415,11 +1430,45 @@ const FAQ_KB = {
   ]
 };
 
+const goodsClarify = {
+  ru:'Что именно вы ввозите? Уточните название, назначение и материал товара. Если знаете код HS, укажите его.',
+  ge:'რა შემოგაქვთ? მიუთითეთ საქონლის დასახელება, დანიშნულება და მასალა. თუ იცით HS კოდი, ისიც მიუთითეთ.',
+  en:'What are you importing? Please specify the product name, use and material, and the HS code if known.'
+};
+const sezQuestion = 'Расскажите про СЭЗ/ФИЗ Поти — условия, льготы, как оформить груз без пошлин.';
+const goodsTerms = new Set(HS_DB.filter(r => r.hs !== '8703').flatMap(r => r.k));
+const goodsContext = new Set((
+  'hello hi please what which how much does will is are it the a an i my do need needed required documents paperwork fees for of to on in into from import importing export customs clearance clear duty duties tax vat cost price hs code georgia ' +
+  'здравствуйте добрый день подскажите пожалуйста какой какая какие нужны документы для на по в из при импорта импорт ввоз ввозе ввоза ввозу вывоз вывоза экспорта грузию грузии сколько стоит растаможка растаможить растаможки таможня таможенное таможенного оформление оформления пошлина пошлины ндс платежи стоимость цена код тн вэд помогите классифицировать товар узнать ставку рассчитайте таможенные акциз маршрут есть ли ограничения запреты ' +
+  'გამარჯობა გთხოვთ რა რომელი ღირს საჭიროა საჭირო მჭირდება დოკუმენტები საბუთები საბუთებია დოკუმენტებია განბაჟება განბაჟების განბაჟებისთვის იმპორტი იმპორტისთვის იმპორტის საქართველოში საბაჟო გადასახადი დღგ ფასი კოდი'
+).split(' '));
+function _knownGoods(text) {
+  const parts = text.normalize('NFKC').toLowerCase().split(/[,;+\n]|(?:^|\s)(?:and|or|и|или|და|ან)\s+/u);
+  let found = false;
+  for (const part of parts) {
+    const words = part.match(/[\p{L}\p{N}]+/gu) || [];
+    const subject = words.filter(w => !goodsContext.has(w));
+    if (!subject.length) continue;
+    if (subject.length > 2) return false;
+    const forms = w => [w, w.replace(/([a-z])s$/, '$1'), w.replace(/(sh|ch|[sxz])es$/, '$1'),
+      w.replace(/([а-яё])(?:а|ы|и|ов|ом|у|е|ами|ах|ам|я|ой)$/, '$1'),
+      ...['ь','а','о'].map(end => w.replace(/([а-яё])(?:а|ы|и|у|е|ой|ью)$/, '$1'+end)),
+      w.replace(/ую$/, 'ая'), w.replace(/ისთვის$/, 'ა'), w.replace(/([ა-ჰ])(?:ისთვის|ების|ები|ის|ზე|ით|ს)$/, '$1ი')];
+    const names = subject.length === 1 ? forms(subject[0]) :
+      forms(subject[0]).flatMap(a => forms(subject[1]).map(b => a+' '+b));
+    if (!names.some(n => goodsTerms.has(n) || n === 'стиральная машина' || n === 'სარეცხი მანქანა')) return false;
+    found = true;
+  }
+  return found;
+}
 function _faqAnswer(text) {
   const lang = currentLang || 'ru';
   const kb = FAQ_KB[lang] || FAQ_KB.ru;
   const tLow = text.toLowerCase();
-  if (/\b8703\b|легков[а-яё]* авто|растаможк[а-яё]* (?:авто|машин)|passenger cars?\b|მსუბუქი ავტომობილ/.test(tLow)) return (passenger8703[lang] || passenger8703.ru).text;
+  const intent = _carIntent(text);
+  if (intent === 'passenger') return anaPassenger[lang] || anaPassenger.ru;
+  if (intent) return carClarify[lang] || carClarify.ru;
+  if (text !== sezQuestion && !_knownGoods(text)) return goodsClarify[lang] || goodsClarify.ru;
   for(const item of kb) {
     if(item.k.some(kw => tLow.includes(kw))) return item.a;
   }
@@ -1440,6 +1489,21 @@ async function sendMsg() {
   addMsg('user', text);
   isTyping = true; showTyping();
 
+  const hsKeywords = ['hs код', 'hs-код', 'тн вэд', 'hs code', 'классификаци', 'код товара'];
+  const wantsHs = hsKeywords.some(kw => text.toLowerCase().includes(kw));
+  const intent = _carIntent(text);
+  // Keep conditional guidance and clarification local, even if a provider is available.
+  if (intent) {
+    const item = intent === 'passenger' && wantsHs && HS_DB.find(row => row.hs === '8703');
+    const answer = _faqAnswer(text);
+    removeTyping(); addMsg('bot', item ? '<b>HS 8703</b>\n' + answer + '\n' + item.docs.join(', ') + '\n<a href="https://rs.ge/CarClearance-en" target="_blank">rs.ge</a>' : answer);
+    isTyping = false; return;
+  }
+  const knownProduct = _knownGoods(text);
+  if (!knownProduct && text !== sezQuestion) {
+    removeTyping(); addMsg('bot', goodsClarify[currentLang] || goodsClarify.ru);
+    isTyping = false; return;
+  }
   // 1. Ищем релевантные блоки в базе знаний
   let kbContext = '';
   if (typeof kb_search !== 'undefined') {
@@ -1484,10 +1548,9 @@ async function sendMsg() {
   }
 
   // 4. Fallback — HS lookup или FAQ
-  const hsKeywords = ['hs код', 'hs-код', 'тн вэд', 'hs code', 'классификаци', 'код товара'];
-  const wantsHs = hsKeywords.some(kw => text.toLowerCase().includes(kw));
   if(wantsHs) {
-    const hsItem = _hsLookup(text);
+    const hsItem = HS_DB.find(row => row.hs !== '8703' &&
+      row.k.some(kw => text.toLowerCase().includes(kw.toLowerCase())));
     if(hsItem) {
       await new Promise(r => setTimeout(r, 400));
       removeTyping(); addMsg('bot', _formatHsAnswer(hsItem, currentLang));
